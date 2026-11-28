@@ -1560,7 +1560,7 @@ def build_create_team_packet(key: Any, iv: Any, region: str = "ID", game_version
         2: {
             2: bytes.fromhex("011d"), 3: 15, 4: proto_team_size, 5: "en",
             8: {1: idc, 2: 123, 3: reg},
-            9: 1, 10: bytes.fromhex("011d"), 11: 1, 13: 1,
+            9: 1, 10: bytes.fromhex("011d"), 11: 6, 13: 1,
             14: {
                 1: "08FBA33B4BABE2790205390333330000009700050092005F72697EB2134DCBB2467625142201040e38e848dc0e748c3f6aa04d81000000ff1113090dcacfa16d",
                 2: 478, 3: "7e585d55", 4: "y[Z]", 6: 12, 7: "15686677735a7506101c",
