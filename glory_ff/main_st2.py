@@ -3318,8 +3318,8 @@ async def functional_worker(
                             new_match.add_done_callback(_attach_refresh_cb)
 
                             # LW FLOW: đóng TCP ngay để reconnect tìm trận mới trong khi UDP chạy song song
-                            match_played["flag"] = False
-                            team_active["flag"] = True
+                            match_played["flag"] = True   # đánh dấu đã vào trận → vòng TCP mới không tìm trận lại
+                            team_active["flag"] = False   # dừng team coordinator cũ, không cần nữa
 
                             # Invalidate token cache để reconnect lấy server_time mới
                             _cache_key_post = (
@@ -3429,13 +3429,9 @@ async def functional_worker(
             if writer:
                 bot_state.unregister_writer(uid_str, writer)
                 await safe_close_writer(writer)
-            # Dọn dẹp các UDP match song song còn chạy khi worker tắt hẳn
-            _live = [m for m in play_matches if not m.done()]
-            if _live:
-                for _m in _live:
-                    _m.cancel()
-                await asyncio.gather(*_live, return_exceptions=True)
-            play_matches.clear()
+            # KHÔNG cancel play_matches ở đây — các UDP match song song vẫn tiếp tục chạy
+            # qua vòng reconnect TCP. Chỉ clean up các task đã xong để tránh rò rỉ bộ nhớ.
+            play_matches[:] = [m for m in play_matches if not m.done()]
             if not match_played["flag"]:
                 team_active["flag"] = True
 
