@@ -3289,7 +3289,7 @@ async def functional_worker(
                             _cap_txt = f"{match_idx}/{MAX_CONCURRENT_MATCHES}" if MAX_CONCURRENT_MATCHES > 0 else f"{match_idx} live"
                             log_event(
                                 f"🎯 MATCH #{match_idx} ({_cap_txt}) → {server_ip_port} | offline {NEW_MATCH_DELAY:.1f}s → tìm trận tiếp",
-                                color=PX.GREEN, icon=ICONS["match"], tag="MATCH",
+                                color=PX.EMERALD, icon=ICONS["target"], tag="MATCH",
                             )
 
                             async def _on_match_complete_refresh():
