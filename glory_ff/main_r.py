@@ -3291,6 +3291,17 @@ async def functional_worker(
                             play_matches[:] = [m for m in play_matches if not m.done()]
                             match_played["flag"] = False
                             team_active["flag"] = True
+                            # Invalidate cache sau mỗi trận để lần reconnect tiếp theo
+                            # sẽ fetch server_time mới — tránh bug treo lobby sau 3+ trận.
+                            # Cache key là auth_uid (không phải account_id).
+                            _cache_key_post = (
+                                str(current_account_data.get("auth_uid", uid_str))
+                                if current_account_data and current_account_data.get("auth_type") == "guest"
+                                else f"tok_{str(current_account_data.get('auth_token', ''))[:20]}"
+                                if current_account_data
+                                else uid_str
+                            )
+                            token_manager.invalidate(_cache_key_post)
                             log_event(f"IDLE {uid_str} xong trận — sẵn sàng vòng mới", color=PX.SLATE, icon=ICONS["dot"], tag="MATCH")
                             await asyncio.sleep(0.5)
                             break
